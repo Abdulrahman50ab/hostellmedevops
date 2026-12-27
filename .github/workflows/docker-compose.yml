@@ -24,21 +24,23 @@ jobs:
       - name: Start the multi-container stack
         run: docker compose up -d
 
-      - name: Wait for the backend health check
+      - name: Wait for the student portal health check
         run: |
-          for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:5000/api/health; then
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3000/api/health; then
               exit 0
             fi
-            sleep 2
+            sleep 3
           done
           docker compose logs
           exit 1
 
-      - name: Check the frontend and hostel list
+      - name: Check the portals and verified hostel list
         run: |
-          curl -fsS http://127.0.0.1:8080/ | grep -q "HostellMe"
-          curl -fsS http://127.0.0.1:8080/api/hostels | grep -q "Riphah Girls Hostel"
+          curl -fsS http://127.0.0.1:3000/home | grep -q "HostellMe"
+          curl -fsS http://127.0.0.1:3001/signin | grep -q "HostellMe"
+          curl -fsS http://127.0.0.1:3002/signin | grep -q "HostellMe"
+          curl -fsS http://127.0.0.1:3000/api/hostels | grep -q "Riphah Girls Hostel"
           docker compose ps
 
       - name: Stop the stack

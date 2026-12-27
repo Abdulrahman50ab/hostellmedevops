@@ -1,6 +1,6 @@
 # HostellMe project plan
 
-Status: the product stack is Next.js. Assignment 2 already added a temporary Compose demo. Planned product features will be built in Next.js.
+Status: the product is the Next.js application with PostgreSQL. Docker Compose and Kubernetes deploy the student, owner, staff, worker, and database workloads.
 
 Project folder: `E:\hostellmedevops`
 

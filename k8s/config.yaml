@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hostellme-config
+  namespace: hostellme
+data:
+  POSTGRES_DB: hostellme
+  POSTGRES_USER: hostellme
+  STUDENT_PORTAL: student
+  OWNER_PORTAL: owner
+  STAFF_PORTAL: staff
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hostellme-secret
+  namespace: hostellme
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: hostellme
+  DATABASE_URL: postgres://hostellme:hostellme@postgres:5432/hostellme

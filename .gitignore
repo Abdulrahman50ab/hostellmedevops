@@ -14,8 +14,11 @@ coverage/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.next/
 docs/assignment-one-solution/
 docs/assignment-two-solution/
+docs/assignment-three-solution/
 Assignment 1 Solution.docx
 Assignment 2 Solution.docx
+Assignment 3 Solution.docx
 ~$*.docx
