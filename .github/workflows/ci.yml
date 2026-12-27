@@ -1,0 +1,29 @@
+name: HostellMe CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify project files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Confirm required project files
+        run: |
+          test -f README.md
+          test -f docs/PLAN.md
+          test -f ci/required.txt
+          grep -q "HostellMe" README.md
+          grep -q "Data model" docs/PLAN.md
+          grep -q "hostellme-ci" ci/required.txt
+          echo "HostellMe project checks passed."
