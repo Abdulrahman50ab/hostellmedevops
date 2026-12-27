@@ -1,0 +1,46 @@
+name: HostellMe Compose Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    name: Build and test Compose stack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build the Compose images
+        run: docker compose build
+
+      - name: Start the multi-container stack
+        run: docker compose up -d
+
+      - name: Wait for the backend health check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Check the frontend and hostel list
+        run: |
+          curl -fsS http://127.0.0.1:8080/ | grep -q "HostellMe"
+          curl -fsS http://127.0.0.1:8080/api/hostels | grep -q "Riphah Girls Hostel"
+          docker compose ps
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v

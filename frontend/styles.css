@@ -1,0 +1,65 @@
+:root {
+  --accent: #f2765a;
+  --bg: #f7f1ea;
+  --text: #1f2933;
+  --card: #ffffff;
+  --verified: #0f9d6e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, main {
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+header { padding: 32px 0 16px; }
+
+.brand {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1 { margin: 0 0 8px; }
+
+.lead, #status { margin: 0; }
+
+.list {
+  display: grid;
+  gap: 16px;
+  padding: 24px 0 40px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.08);
+}
+
+.card h2 { margin: 0 0 8px; font-size: 20px; }
+
+.meta { margin: 0 0 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--verified);
+  color: white;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.rent {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
