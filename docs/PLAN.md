@@ -1,6 +1,6 @@
 # HostellMe project plan
 
-Status: planning only. Do not start implementation until the next task is shared.
+Status: the product stack is Next.js. Assignment 2 already added a temporary Compose demo. Planned product features will be built in Next.js.
 
 Project folder: `E:\hostellmedevops`
 
@@ -66,11 +66,15 @@ Accent color decision:
 
 ## 6. Tech stack
 
-The product brief says the stack will be specified separately. That specification has not been given yet.
+The product is built in Next.js.
 
-Until it is given, this plan does not lock a stack. The earlier FYP notes mention Flutter or React Native, React, Node.js, and PostgreSQL. The course labs already used a web app, Docker, and Kubernetes. The final stack will be written here when it is specified.
+- Application: Next.js, including the pages, role screens, and server routes from this plan.
+- Database: PostgreSQL, as already used by the Compose demo.
+- Delivery: GitHub, Docker, and Kubernetes.
 
-Whatever stack is chosen must be able to run through GitHub, Docker, and Kubernetes.
+The earlier FYP notes mentioned Flutter, React Native, React, and Node.js. Those are not the stack for this build. Assignment 2 used a temporary Nginx, Node.js, and PostgreSQL Compose demo so the Docker and GitHub Actions task could run. Later product work replaces that demo with the Next.js application.
+
+The Next.js app must still run through GitHub, Docker, and Kubernetes.
 
 ## 7. Course phases
 
@@ -110,7 +114,7 @@ These are the product phases. They are not all in the first course delivery.
 
 ## 9. Data model
 
-Proposed records. Names can be adjusted when the stack is specified.
+Proposed records. Names can be adjusted to fit the Next.js application.
 
 ### Accounts and access
 

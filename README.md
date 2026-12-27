@@ -2,7 +2,7 @@
 
 Verified student accommodation marketplace for out-station university students in Lahore.
 
-This repository is the DevOps build of HostellMe. The current runnable slice is a three-container stack: frontend, backend, and PostgreSQL.
+This repository is the DevOps build of HostellMe. The product will be built in Next.js. The current runnable slice is a temporary three-container Compose demo: frontend, backend, and PostgreSQL.
 
 ## Run with Docker Compose
 
@@ -23,6 +23,10 @@ docker compose down
 ## GitHub Actions
 
 `HostellMe Compose Pipeline` builds the images, starts the three containers, checks the frontend and hostel list, and then stops the stack.
+
+## Stack
+
+The planned HostellMe screens and features will be built in Next.js, with PostgreSQL, and delivered through GitHub, Docker, and Kubernetes.
 
 ## Plan
 
