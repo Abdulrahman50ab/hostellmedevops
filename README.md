@@ -19,3 +19,5 @@ Planning only. No application code has been added yet.
 ## Design note
 
 Existing screens use coral orange `#f2765a`. The written requirements mentioned a deep teal accent. This plan follows the existing screens and uses coral orange.
+
+Repository: https://github.com/Abdulrahman50ab/hostellmedevops
