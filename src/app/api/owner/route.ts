@@ -9,7 +9,18 @@ export async function GET(request: Request) {
   const view = new URL(request.url).searchParams.get("view") || "dashboard";
 
   if (view === "dashboard") {
-    const properties = await query("SELECT * FROM properties WHERE owner_id = $1 ORDER BY id DESC", [user.id]);
+    const properties = await query(
+      `SELECT p.*,
+              COUNT(DISTINCT i.id)::int AS leads,
+              COUNT(DISTINCT s.student_id)::int AS likes
+       FROM properties p
+       LEFT JOIN inquiries i ON i.property_id = p.id
+       LEFT JOIN saved_listings s ON s.property_id = p.id
+       WHERE p.owner_id = $1
+       GROUP BY p.id
+       ORDER BY p.id DESC`,
+      [user.id]
+    );
     const inquiries = await query(
       `SELECT COUNT(*)::int AS count FROM inquiries i JOIN properties p ON p.id = i.property_id WHERE p.owner_id = $1`,
       [user.id]

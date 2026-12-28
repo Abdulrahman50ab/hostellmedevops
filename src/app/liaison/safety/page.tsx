@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { StaffNav } from "@/components/Shell";
+import { DashboardNav } from "@/components/DashboardNav";
 
 export default function LiaisonSafetyPage() {
   const [items, setItems] = useState<Array<{ id: number; score: number; note: string }>>([]);
@@ -22,16 +22,18 @@ export default function LiaisonSafetyPage() {
     load();
   }
   return (
-    <main className="wrap">
-      <p className="brand">HostellMe Liaison</p>
-      <h1>Safety scores</h1>
-      <StaffNav role="liaison" />
-      <form className="card" onSubmit={submit}>
-        <input name="score" type="number" defaultValue="88" />
-        <textarea name="note" defaultValue="Campus liaison safety visit." />
-        <button type="submit">Save safety report</button>
-      </form>
-      {items.map((item) => <p className="card" key={item.id}>{item.score}: {item.note}</p>)}
-    </main>
+    <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <DashboardNav role="liaison" title="Safety scores" subtitle="Save campus safety visit notes." />
+        <form className="rounded-xl border bg-white p-6 space-y-3" onSubmit={submit}>
+          <input name="score" type="number" defaultValue="88" className="flex h-10 w-full rounded-md border px-3 text-sm" />
+          <textarea name="note" defaultValue="Campus liaison safety visit." className="w-full rounded-md border px-3 py-2 text-sm" />
+          <button type="submit" className="h-10 rounded-md bg-primary px-4 text-white">Save safety report</button>
+        </form>
+        <div className="mt-4 space-y-3">
+          {items.map((item) => <p className="rounded-xl border bg-white p-4 text-sm" key={item.id}>{item.score}: {item.note}</p>)}
+        </div>
+      </div>
+    </div>
   );
 }

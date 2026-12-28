@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StaffNav } from "@/components/Shell";
+import { DashboardNav, StatusPill } from "@/components/DashboardNav";
 
 type Listing = { id: number; title: string; verification_status: string; delisted: boolean };
 
@@ -23,31 +23,49 @@ export default function AdminListingsPage() {
     load();
   }
   return (
-    <main className="wrap">
-      <p className="brand">HostellMe Admin</p>
-      <h1>Listings, documents, and reviews</h1>
-      <StaffNav role="admin" />
-      {items.map((item) => (
-        <article className="card" key={item.id}>
-          <h3>{item.title}</h3>
-          <p>{item.verification_status} · delisted {String(item.delisted)}</p>
-          <button type="button" onClick={() => post({ action: "delist", propertyId: item.id })}>Delist</button>
-        </article>
-      ))}
-      <h2>Documents</h2>
-      {docs.map((item) => (
-        <article className="card" key={item.id}>
-          <p>{item.doc_type} · {item.status}</p>
-          <button type="button" onClick={() => post({ action: "document", id: item.id, status: "approved" })}>Approve document</button>
-        </article>
-      ))}
-      <h2>Reviews</h2>
-      {reviews.map((item) => (
-        <article className="card" key={item.id}>
-          <p>{item.comment}</p>
-          <button type="button" onClick={() => post({ action: "moderate", id: item.id, status: "hidden" })}>Hide review</button>
-        </article>
-      ))}
-    </main>
+    <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <DashboardNav role="admin" title="Listings Management" subtitle="Review documents, moderate reviews, and delist unsafe hostels." />
+        <h2 className="text-lg font-semibold text-gray-900 mb-3">Listings</h2>
+        <div className="space-y-3">
+          {items.map((item) => (
+            <article className="rounded-xl border bg-white p-4 flex items-center justify-between gap-4" key={item.id}>
+              <div>
+                <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                <p className="text-sm text-gray-600">{item.delisted ? "Delisted" : item.verification_status === "verified" ? "Visible to students" : "Hidden until verification"}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <StatusPill status={item.verification_status} />
+                <button type="button" className="secondary h-10 rounded-md px-4" onClick={() => post({ action: "delist", propertyId: item.id })}>Delist</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Owner documents</h2>
+        <div className="space-y-3">
+          {docs.map((item) => (
+            <article className="rounded-xl border bg-white p-4 flex items-center justify-between gap-4" key={item.id}>
+              <p className="text-sm text-gray-700">{item.doc_type}</p>
+              <div className="flex items-center gap-3">
+                <StatusPill status={item.status} />
+                <button type="button" className="h-10 rounded-md bg-primary px-4 text-white" onClick={() => post({ action: "document", id: item.id, status: "approved" })}>Approve document</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h2 className="text-lg font-semibold text-gray-900 mt-8 mb-3">Reviews</h2>
+        <div className="space-y-3">
+          {reviews.map((item) => (
+            <article className="rounded-xl border bg-white p-4" key={item.id}>
+              <p className="text-gray-700">{item.comment}</p>
+              <div className="mt-3 flex items-center gap-3">
+                <StatusPill status={item.moderation_status} />
+                <button type="button" className="secondary h-10 rounded-md px-4" onClick={() => post({ action: "moderate", id: item.id, status: "hidden" })}>Hide review</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

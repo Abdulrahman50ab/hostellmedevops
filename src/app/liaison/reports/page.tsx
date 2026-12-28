@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StaffNav } from "@/components/Shell";
+import { DashboardNav } from "@/components/DashboardNav";
 
 export default function LiaisonReportsPage() {
   const [demand, setDemand] = useState(0);
@@ -11,14 +11,20 @@ export default function LiaisonReportsPage() {
     fetch("/api/staff?view=safety").then((response) => response.json()).then((data) => setSafety((data.items || []).length));
   }, []);
   return (
-    <main className="wrap">
-      <p className="brand">HostellMe Liaison</p>
-      <h1>Reports</h1>
-      <StaffNav role="liaison" />
-      <section className="card">
-        <p>Housing demand reports: {demand}</p>
-        <p>Safety reports: {safety}</p>
-      </section>
-    </main>
+    <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <DashboardNav role="liaison" title="Reports" subtitle="Summary of demand and safety submissions." />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section className="rounded-xl border bg-white p-6">
+            <p className="text-sm text-gray-500">Housing demand reports</p>
+            <p className="text-2xl font-bold text-gray-900 mt-2">{demand}</p>
+          </section>
+          <section className="rounded-xl border bg-white p-6">
+            <p className="text-sm text-gray-500">Safety reports</p>
+            <p className="text-2xl font-bold text-gray-900 mt-2">{safety}</p>
+          </section>
+        </div>
+      </div>
+    </div>
   );
 }

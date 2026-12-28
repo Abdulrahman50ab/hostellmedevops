@@ -1,0 +1,14 @@
+---
+description: HostellMe Docker work is Hub-first, not local-first
+alwaysApply: true
+---
+
+# Docker Hub first
+
+For the HostellMe DevOps project, Docker work is Hub-first.
+
+- The local machine is for code editing.
+- After code changes, build the images and push them to Docker Hub under the `abdulrahman50ab` account.
+- Run and deploy from Hub-pulled images. Do not treat locally built images as the canonical runtime.
+- Local Docker is only for development iteration while actively coding.
+- The canonical running environment is Docker Hub images pulled into Kubernetes or minikube.

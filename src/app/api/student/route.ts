@@ -9,11 +9,21 @@ export async function GET(request: Request) {
 
   if (view === "saved") {
     const rows = await query(
-      `SELECT p.* FROM saved_listings s JOIN properties p ON p.id = s.property_id
-       WHERE s.student_id = $1 AND p.verification_status = 'verified' AND p.delisted = FALSE`,
+      `SELECT p.*, COALESCE(string_agg(DISTINCT a.name, ', '), '') AS amenities
+       FROM saved_listings s
+       JOIN properties p ON p.id = s.property_id
+       LEFT JOIN property_amenities pa ON pa.property_id = p.id
+       LEFT JOIN amenities a ON a.id = pa.amenity_id
+       WHERE s.student_id = $1 AND p.verification_status = 'verified' AND p.delisted = FALSE
+       GROUP BY p.id`,
       [user.id]
     );
-    return NextResponse.json({ items: rows.rows });
+    return NextResponse.json({
+      items: rows.rows.map((row) => ({
+        ...row,
+        featured: row.featured_until ? new Date(String(row.featured_until)).getTime() > Date.now() : false,
+      })),
+    });
   }
   if (view === "bookings") {
     const rows = await query(

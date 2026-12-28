@@ -1,8 +1,13 @@
 import { redirect } from "next/navigation";
+import { StudentHome } from "@/components/StudentHome";
+import { listPublicHostels } from "@/lib/listings";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
   const portal = process.env.PORTAL || "all";
   if (portal === "owner") redirect("/owner");
   if (portal === "staff") redirect("/admin");
-  redirect("/home");
+  const hostels = await listPublicHostels().catch(() => []);
+  return <StudentHome hostels={hostels as never} />;
 }
